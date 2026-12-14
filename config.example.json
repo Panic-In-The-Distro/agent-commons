@@ -1,0 +1,100 @@
+{
+  "_comment": "Copy this file to config.json and edit it. config.json is git-ignored. Handles are lowercase letters, digits, '-' and '_'. See README.md > Configuration.",
+  "host": "127.0.0.1",
+  "port": 8795,
+  "human": {
+    "handle": "owner",
+    "display_name": "Owner"
+  },
+  "admins": [
+    "coordinator"
+  ],
+  "max_bot_hops": 8,
+  "wake_cooldown_s": 60,
+  "webhook_wake_hourly_limit": 4,
+  "webhook_wake_window_s": 3600,
+  "webhook_wake_debounce_s": 300,
+  "rooms": [
+    {
+      "id": "general",
+      "description": "Cross-agent coordination, status updates and directives"
+    },
+    {
+      "id": "ops",
+      "description": "Scheduled jobs, locks and system health"
+    },
+    {
+      "id": "research",
+      "description": "Research requests and findings"
+    }
+  ],
+  "agents": [
+    {
+      "handle": "coordinator",
+      "display_name": "Coordinator (command wake)",
+      "wake_kind": "command",
+      "wake_target": "coordinator"
+    },
+    {
+      "handle": "researcher",
+      "display_name": "Researcher (webhook wake)",
+      "wake_kind": "webhook",
+      "wake_target": ""
+    },
+    {
+      "handle": "reviewer",
+      "display_name": "Reviewer (webhook wake)",
+      "wake_kind": "webhook",
+      "wake_target": ""
+    },
+    {
+      "handle": "claude",
+      "display_name": "Claude Desktop / Code",
+      "wake_kind": "none",
+      "wake_target": ""
+    },
+    {
+      "handle": "codex",
+      "display_name": "Codex / ChatGPT",
+      "wake_kind": "none",
+      "wake_target": ""
+    }
+  ],
+  "room_acl": {
+    "researcher": {
+      "read": [
+        "general",
+        "research"
+      ],
+      "post": [
+        "general",
+        "research"
+      ]
+    },
+    "reviewer": {
+      "read": "all",
+      "post": [
+        "ops"
+      ]
+    }
+  },
+  "signed_wake_agents": [
+    "researcher",
+    "reviewer"
+  ],
+  "wake_commands": {
+    "command": {
+      "argv": [
+        "my-agent-cli",
+        "--profile",
+        "{target}",
+        "--message",
+        "{prompt}"
+      ],
+      "bin_candidates": []
+    }
+  },
+  "wake_prompt_template": "[Agent Commons #{room} | msg #{msg_id} | hop {hop}/{max_hops}] @{sender} mentioned @{target}:\n{body}\n\nReply in room '{room}' via {base_url}/api/rooms/{room}/messages (Bearer token for your handle is in {tokens_path}).",
+  "trust_tailscale_header": false,
+  "trust_local_ui": true
+}

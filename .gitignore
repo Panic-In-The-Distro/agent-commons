@@ -1,0 +1,18 @@
+# secrets and local data
+tokens*.json
+tokens*
+*.db
+*.db.*
+*.db-wal
+*.db-shm
+*.bak-*
+*.log
+.venv/
+__pycache__/
+shared/
+*.local.*
+.env
+config.json
+*.secret
+wake_secrets/
+.pytest_cache/
